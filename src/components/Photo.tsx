@@ -1,6 +1,6 @@
 // Shows a real photo when given, otherwise a simple placeholder panel.
-export default function Photo({ src, alt, tone = "#1f5b3a", className = "" }: { src?: string; alt: string; tone?: string; className?: string }) {
-  if (src) return <img src={src} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
+export default function Photo({ src, alt, tone = "#1f5b3a", fit = "cover", className = "" }: { src?: string; alt: string; tone?: string; fit?: "cover" | "contain"; className?: string }) {
+  if (src) return <img src={src} alt={alt} loading="lazy" className={`h-full w-full ${fit === "contain" ? "bg-white object-contain p-2" : "object-cover"} ${className}`} />;
   return (
     <div role="img" aria-label={alt} className={`relative h-full w-full overflow-hidden ${className}`} style={{ background: `linear-gradient(160deg, ${tone}, #0f1713)` }}>
       <svg viewBox="0 0 400 160" className="absolute inset-x-0 bottom-[12%] mx-auto w-[78%] text-white/25" fill="currentColor" aria-hidden>

@@ -1,7 +1,7 @@
 // All visible copy lives here so Amharic can be added later.
 export const t = {
   nav: { cars: "Cars", about: "About", contact: "Contact" },
-  hero: { lines: ["Cars built", "in Ethiopia."], sub: "BKG Manufacturing designs, assembles and delivers vehicles for Ethiopian roads.", cta: "See the lineup" },
+  hero: { lines: ["Engineering", "Ethiopia's", "Mobility Future"], sub: "BKG Manufacturing designs, assembles and delivers vehicles for Ethiopian roads.", cta: "See the lineup" },
   intro: "BKG is part of Belayneh Kindie Group. Our plant assembles every vehicle you see here. Replace this paragraph with BKG's own story.",
   featured: "Featured cars",
   lineup: { title: "The lineup", all: "All", available: "Available", unavailable: "Not available now" },

@@ -15,7 +15,7 @@ export default function CarDetail() {
     <section className="mx-auto max-w-6xl px-5 pt-10">
       <Link to="/cars" className="text-sm font-medium hover:text-highland">← {t.detail.back}</Link>
       <motion.div layoutId={`car-${car.slug}`} className="mt-4 aspect-[16/9] overflow-hidden rounded-xl">
-        <Photo src={car.image} alt={car.name} tone={car.tone} />
+        <Photo src={car.image} alt={car.name} tone={car.tone} fit={car.fit} />
       </motion.div>
       {extras.length > 0 && (
         <div className="mt-3 grid grid-cols-3 gap-3">{extras.map((g) => <div key={g} className="aspect-[4/3] overflow-hidden rounded-lg"><Photo src={g} alt={car.name} /></div>)}</div>

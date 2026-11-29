@@ -5,5 +5,5 @@ export const site = {
   phone: "+251 900 000 000",
   email: "info@example.com",
   address: "Debre Birhan, Ethiopia",
-  heroImage: undefined as string | undefined, // e.g. "/images/hero.webp"
+  heroImage: "/images/hero.jpg" as string | undefined,
 };
