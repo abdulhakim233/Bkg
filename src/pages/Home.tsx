@@ -1,58 +1,126 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { cars } from "../data/cars";
+import { categoryCards } from "../data/cars";
 import { t } from "../data/text";
 import { site } from "../config";
 import CarTile from "../components/CarTile";
+import AboutSection from "../components/AboutSection";
 import Photo from "../components/Photo";
+import PlantDeck from "../components/PlantDeck";
 import Reveal from "../components/Reveal";
 
 export default function Home() {
   return (
     <>
-      <section className="relative isolate flex flex-col overflow-hidden bg-ink text-paper lg:min-h-[min(82vh,56.25vw)] lg:justify-between">
+      <section className="relative isolate flex min-h-[76vh] flex-col justify-between overflow-hidden bg-paper text-[#0c1829] lg:min-h-[min(88vh,56.25vw)]">
+        {/* Full-bleed bright hero image */}
         <motion.div
-          className="relative order-2 aspect-video w-full overflow-hidden lg:order-none lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:h-full"
-          initial={{ scale: 1.05 }}
+          className="absolute inset-0 -z-10"
+          initial={{ scale: 1.04 }}
           animate={{ scale: 1 }}
           transition={{ duration: 2.2, ease: "easeOut" }}
         >
-          <Photo src={site.heroImage} alt="BKG vehicle lineup in the Ethiopian highlands" tone="#1f5b3a" className="object-cover object-[50%_58%]" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink lg:from-ink/70 lg:via-transparent lg:to-ink/85" />
+          <Photo
+            src={site.heroImage}
+            alt="BKG coach bus on an Ethiopian highway at sunset"
+            tone="#eef0ea"
+            className="object-cover object-[72%_65%] md:object-center"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 via-white/20 to-transparent md:bg-gradient-to-r md:from-white/45 md:via-white/15 md:to-transparent" />
         </motion.div>
 
-        <div className="relative order-1 mx-auto w-full max-w-6xl px-5 pb-4 pt-8 lg:order-none lg:pb-0 lg:pt-10">
-          <h1 className="display text-[clamp(2.25rem,4.5vw,4.25rem)]">
-            {t.hero.lines.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-1">
-                <motion.span className="block" initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.2 + i * 0.14, ease: [0.2, 0.8, 0.2, 1] }}>
-                  {line.split(/(Mobility)/).map((part, idx) =>
-                    part === "Mobility" ? <span key={idx} className="text-red-500">{part}</span> : part
-                  )}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
-        </div>
+        <div className="relative mx-auto flex w-full max-w-6xl flex-col items-start px-5 pb-16 pt-24 sm:pt-28 lg:pt-36">
+          <div className="flex max-w-2xl flex-col items-center text-center">
+            <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#3a4a5a] sm:text-xs">
+              <span className="h-px w-8 bg-[#3a4a5a]/40 sm:w-12" />
+              <span>{t.hero.eyebrow}</span>
+              <span className="h-px w-8 bg-[#3a4a5a]/40 sm:w-12" />
+            </div>
 
-        <div className="relative order-3 mx-auto w-full max-w-6xl px-5 pb-10 pt-4 lg:order-none lg:pb-12 lg:pt-0">
-          <p className="max-w-lg text-sm text-paper/85 sm:text-base">{t.hero.sub}</p>
-          <p className="max-w-xl text-base font-medium text-paper/90 sm:text-lg md:text-xl">{t.hero.sub}</p>
-          <Link to="/cars" className="mt-4 inline-flex w-fit rounded-full bg-amber px-6 py-2.5 text-sm font-semibold text-ink hover:bg-paper">{t.hero.cta}</Link>
+            <h1 className="mt-4 tracking-tight leading-[1.04]">
+              <motion.span
+                className="block text-[clamp(2.2rem,5.2vw,4.5rem)] font-light text-[#4e5f6e]"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+              >
+                {t.hero.lightLine}
+              </motion.span>
+              <motion.span
+                className="block text-[clamp(2.2rem,5.2vw,4.5rem)] font-extrabold text-[#0c1829]"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.22 }}
+              >
+                {t.hero.boldLine}
+              </motion.span>
+            </h1>
+
+            <p className="mt-4 text-sm font-medium text-[#1b2b3d]/90 sm:text-base md:text-lg">
+              {t.hero.sub}
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to="/cars"
+                className="rounded-full bg-white/80 px-6 py-2.5 text-sm font-semibold text-[#0c1829] shadow-sm backdrop-blur-md transition hover:bg-white"
+              >
+                {t.hero.cta}
+              </Link>
+              <Link
+                to="/about"
+                className="rounded-full bg-[#0f1f38] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1a3154]"
+              >
+                {t.hero.secondaryCta}
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      <Reveal className="mx-auto max-w-3xl px-5 py-24"><p className="text-2xl leading-snug md:text-3xl">{t.intro}</p></Reveal>
+      <Reveal className="mx-auto max-w-6xl px-5 py-24 md:py-28">
+        <div className="grid gap-8 md:grid-cols-12">
+          <div className="md:col-span-4 md:pt-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-highland">{t.intro.eyebrow}</p>
+          </div>
+          <div className="md:col-span-8">
+            <h2 className="text-4xl font-medium tracking-tight leading-[1.06] text-ink sm:text-5xl md:text-6xl">
+              <span className="block">{t.intro.line1}</span>
+              <span className="block text-[#b91c1c]">{t.intro.line2}</span>
+            </h2>
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg">{t.intro.body}</p>
+          </div>
+        </div>
+      </Reveal>
 
       <section className="mx-auto max-w-6xl px-5">
         <div className="mb-8 flex items-end justify-between">
           <h2 className="display text-4xl md:text-5xl">{t.featured}</h2>
           <Link to="/cars" className="text-sm font-semibold underline underline-offset-4 hover:text-highland">{t.nav.cars}</Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">{cars.map((c) => <CarTile key={c.slug} car={c} compact />)}</div>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {categoryCards.map((cat) => (
+            <Link
+              key={cat.type}
+              to={`/cars?category=${encodeURIComponent(cat.type)}`}
+              className="group block"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded-xl">
+                <Photo src={cat.image} alt={cat.name} tone={cat.tone} fit={cat.fit} />
+              </div>
+              <div className="mt-2">
+                <h3 className="display text-lg leading-snug group-hover:text-highland">{cat.name}</h3>
+                <p className="mt-0.5 text-xs text-ink/60">{cat.tagline}</p>
+                <span className="mt-1 inline-block text-xs font-medium text-highland">
+                  Explore →
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      <Reveal className="mx-auto mt-28 max-w-6xl px-5">
+      <Reveal id="plant" className="mx-auto mt-28 max-w-6xl px-5">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="display text-4xl md:text-5xl">{t.factory.title}</h2>
@@ -60,21 +128,10 @@ export default function Home() {
           </div>
           <Link to="/about" className="text-sm font-semibold underline underline-offset-4 hover:text-highland">{t.nav.about}</Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-12">
-          <div className="aspect-[16/10] overflow-hidden rounded-xl md:col-span-7">
-            <Photo src="/images/plant/factory-floor.jpg" alt="Inside the BKG assembly plant" tone="#4a4f57" />
-          </div>
-          <div className="aspect-[4/3] overflow-hidden rounded-xl md:col-span-5 md:aspect-auto md:h-full">
-            <Photo src="/images/plant/welding.jpg" alt="Welding and chassis fabrication" tone="#6b4e2e" />
-          </div>
-          <div className="aspect-[16/10] overflow-hidden rounded-xl md:col-span-6">
-            <Photo src="/images/plant/ev-vans-line.jpg" alt="Electric vans on the assembly floor" tone="#2c4a63" />
-          </div>
-          <div className="aspect-[16/10] overflow-hidden rounded-xl md:col-span-6">
-            <Photo src="/images/plant/bus-assembly.jpg" alt="Bus body assembly line inside the plant" tone="#1f5b3a" />
-          </div>
-        </div>
+        <PlantDeck />
       </Reveal>
+
+      <AboutSection id="about" className="mt-28 pb-8" />
     </>
   );
 }
